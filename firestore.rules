@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidCode(code) {
+      return code == 'DEMO' || code.matches('^[0-9]{4}$');
+    }
+
+    function isValidActivity(activity) {
+      return activity == null
+        || (
+          activity is map
+          && activity.keys().hasOnly(['id', 'text', 'actor', 'at'])
+          && activity.id is string
+          && activity.id.size() <= 48
+          && activity.text is string
+          && activity.text.size() <= 140
+          && activity.actor is string
+          && activity.actor.size() <= 40
+          && activity.at is int
+        );
+    }
+
+    function isValidRoomShape(data, code) {
+      return data.keys().hasAll([
+          'code',
+          'title',
+          'whereWhen',
+          'mapUrl',
+          'createdAt',
+          'expiresAt',
+          'isDemo',
+          'polls',
+          'tasks',
+          'updatedAt'
+        ])
+        && data.code == code
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.whereWhen is string
+        && data.whereWhen.size() <= 140
+        && data.mapUrl is string
+        && data.mapUrl.size() <= 400
+        && (data.mapUrl == '' || data.mapUrl.matches('^https://.*'))
+        && data.createdAt is int
+        && data.expiresAt is int
+        && data.isDemo is bool
+        && data.polls is list
+        && data.polls.size() <= 20
+        && data.tasks is list
+        && data.tasks.size() <= 40
+        && data.updatedAt is int
+        && (!('lastActivity' in data) || isValidActivity(data.lastActivity));
+    }
+
+    match /rooms/{code} {
+      allow read: if isValidCode(code);
+
+      allow create: if isValidCode(code)
+        && isValidRoomShape(request.resource.data, code)
+        && (
+          (code == 'DEMO' && request.resource.data.isDemo == true)
+          || (code != 'DEMO' && request.resource.data.isDemo == false)
+        );
+
+      allow update: if isValidCode(code)
+        && isValidRoomShape(request.resource.data, code)
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.isDemo == resource.data.isDemo
+        && request.resource.data.expiresAt == resource.data.expiresAt;
+
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

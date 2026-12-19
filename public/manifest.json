@@ -1,0 +1,31 @@
+{
+  "name": "PassRoom",
+  "short_name": "PassRoom",
+  "description": "One calm room for real-life plans. Share a 4-digit code or QR. Clears automatically in 24 hours.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#145343",
+  "background_color": "#F7F6F2",
+  "categories": ["utilities", "lifestyle", "social"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

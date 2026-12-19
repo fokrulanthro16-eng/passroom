@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --pr-canvas: #F7F6F2;
+  --pr-desk: #ECEAE3;
+  --pr-surface: #FFFFFF;
+  --pr-ink: #18181B;
+  --pr-ink-secondary: #63625E;
+  --pr-divider: #E4E2DC;
+  --pr-border-w: 1px;
+  --pr-accent: #145343;
+  --pr-accent-hover: #0F3F33;
+  --pr-accent-fill: #EBF3F0;
+  --pr-accent-border: #B7D3C9;
+  --pr-accent-ink: #FFFFFF;
+  --pr-offline-ink: #9A3412;
+  --pr-offline-bg: #FEF3C7;
+  --pr-alert-ink: #991B1B;
+  --pr-alert-bg: #FEE2E2;
+  --pr-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+  --pr-tap-min: 48px;
+  --pr-poll-min: 52px;
+  --pr-scale: 1;
+}
+
+html[data-easy-view="true"] {
+  --pr-canvas: #FFFFFF;
+  --pr-surface: #FFFFFF;
+  --pr-ink: #000000;
+  --pr-ink-secondary: #18181B;
+  --pr-divider: #18181B;
+  --pr-border-w: 2px;
+  --pr-accent: #0F3F33;
+  --pr-accent-hover: #0A2E25;
+  --pr-accent-fill: #DCEAE4;
+  --pr-accent-border: #0F3F33;
+  --pr-accent-ink: #FFFFFF;
+  --pr-offline-ink: #7C2D12;
+  --pr-offline-bg: #FDE68A;
+  --pr-alert-ink: #7F1D1D;
+  --pr-alert-bg: #FECACA;
+  --pr-shadow: none;
+  --pr-tap-min: 56px;
+  --pr-poll-min: 60px;
+  --pr-scale: 1.18;
+}
+
+html,
+body {
+  background-color: var(--pr-canvas);
+  color: var(--pr-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[data-easy-view="true"] body {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.pr-surface {
+  background-color: var(--pr-surface);
+  border: var(--pr-border-w) solid var(--pr-divider);
+  box-shadow: var(--pr-shadow);
+}
+
+.pr-divider-b {
+  border-bottom: var(--pr-border-w) solid var(--pr-divider);
+}
+
+.pr-divider-t {
+  border-top: var(--pr-border-w) solid var(--pr-divider);
+}
+
+.pr-input {
+  background-color: var(--pr-surface);
+  border: var(--pr-border-w) solid var(--pr-divider);
+  color: var(--pr-ink);
+  min-height: var(--pr-tap-min);
+}
+
+.pr-input:focus {
+  outline: none;
+  border-color: var(--pr-accent);
+  box-shadow: 0 0 0 2px var(--pr-accent-fill);
+}
+
+html[data-easy-view="true"] .pr-input:focus {
+  box-shadow: 0 0 0 3px var(--pr-accent-border);
+}
+
+.pr-btn-primary {
+  background-color: var(--pr-accent);
+  color: var(--pr-accent-ink);
+  min-height: var(--pr-tap-min);
+  transition: background-color 120ms ease, transform 100ms ease;
+}
+
+.pr-btn-primary:hover:not(:disabled) {
+  background-color: var(--pr-accent-hover);
+}
+
+.pr-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pr-btn-secondary {
+  background-color: var(--pr-surface);
+  border: var(--pr-border-w) solid var(--pr-divider);
+  color: var(--pr-ink);
+  min-height: var(--pr-tap-min);
+  transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+}
+
+.pr-btn-secondary:hover:not(:disabled) {
+  background-color: #F2F0EA;
+}
+
+html[data-easy-view="true"] .pr-btn-secondary:hover:not(:disabled) {
+  background-color: #F4F4F5;
+}
+
+.pr-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pr-tap {
+  min-height: var(--pr-tap-min);
+  transition: transform 100ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.pr-tap:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.pr-poll-row {
+  min-height: var(--pr-poll-min);
+  border: var(--pr-border-w) solid var(--pr-divider);
+  background-color: var(--pr-surface);
+  transition: border-color 140ms ease, transform 100ms ease;
+}
+
+.pr-poll-row[data-selected="true"] {
+  border-color: var(--pr-accent-border);
+}
+
+html[data-easy-view="true"] .pr-poll-row[data-selected="true"] {
+  border-color: var(--pr-accent);
+  border-width: 2px;
+}
+
+.pr-poll-row:active {
+  transform: scale(0.985);
+}
+
+/* Easy View typography scaling that never breaks narrow screens */
+html[data-easy-view="true"] .pr-text-title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+html[data-easy-view="true"] .pr-text-section {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+html[data-easy-view="true"] .pr-text-body {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+html[data-easy-view="true"] .pr-text-meta {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.passroom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #D4D1C8 transparent;
+}
+
+.passroom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.passroom-scroll::-webkit-scrollbar-thumb {
+  background-color: #D4D1C8;
+  border-radius: 9999px;
+}
+
+@keyframes pr-whisper-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pr-whisper {
+  animation: pr-whisper-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes pr-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pr-sheet-panel {
+  animation: pr-sheet-in 190ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes pr-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pr-backdrop {
+  animation: pr-backdrop-in 150ms ease;
+}
+
+/* Safe area helper */
+.pr-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Desktop judge bridge framing */
+@media (min-width: 1024px) {
+  .pr-desk-root:not([data-mirror="true"]) {
+    background-color: var(--pr-desk);
+    min-height: 100dvh;
+  }
+
+  .pr-desk-root:not([data-mirror="true"]) .pr-phone-frame {
+    width: 390px;
+    height: min(844px, 90dvh);
+    border-radius: 32px;
+    border: 7px solid #1F1F22;
+    box-shadow: 0 20px 50px -24px rgba(24, 24, 27, 0.28), 0 4px 12px rgba(24, 24, 27, 0.08);
+    overflow: hidden;
+    background-color: var(--pr-canvas);
+    transform: translateZ(0);
+    position: relative;
+  }
+
+  .pr-desk-root:not([data-mirror="true"]) .pr-phone-viewport {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pr-phone-frame {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100dvh;
+  }
+}
+
+.pr-desk-root[data-mirror="true"] .pr-phone-frame {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--pr-canvas);
+}
+
+.pr-desk-root[data-mirror="true"] .pr-companion {
+  display: none;
+}
