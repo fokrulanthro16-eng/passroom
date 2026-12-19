@@ -511,6 +511,7 @@ function createLocalBroadcastAdapter(): RoomRepository {
 
 function createFirestoreAdapter(db: Firestore): RoomRepository {
   let demoSeedPromise: Promise<void> | null = null;
+  const latestRoomCache = new Map<string, Room>();
 
   async function ensureDemoRoom(): Promise<void> {
     if (demoSeedPromise) return demoSeedPromise;
@@ -530,28 +531,65 @@ function createFirestoreAdapter(db: Firestore): RoomRepository {
     return demoSeedPromise;
   }
 
+  function queueOfflineWrite(
+    normalized: string,
+    updater: (room: Room) => Room
+  ): void {
+    const cached =
+      latestRoomCache.get(normalized) ??
+      (normalized === "DEMO" ? getDemoRoomSeed() : null);
+    if (!cached) return;
+    const next = updater(cached);
+    latestRoomCache.set(normalized, next);
+    const ref = doc(db, "rooms", normalized);
+    // In Firestore persistentLocalCache, setDoc queues locally and fires
+    // onSnapshot immediately (with hasPendingWrites: true); its promise only
+    // resolves once the server acknowledges, so do not block offline taps.
+    void setDoc(ref, next).catch(() => {
+      // Queued writes retry automatically on reconnect
+    });
+  }
+
   async function transact(
     code: string,
     updater: (room: Room) => Room
   ): Promise<void> {
     const normalized = normalizeRoomCode(code);
     const ref = doc(db, "rooms", normalized);
-    await runTransaction(db, async (tx) => {
-      const snap = await tx.get(ref);
-      let current: Room | null = snap.exists()
-        ? coerceRoom(snap.data(), normalized)
-        : null;
-      if (!current && normalized === "DEMO") {
-        current = getDemoRoomSeed();
-      }
-      if (!current) return;
-      const next = updater(current);
-      if (snap.exists()) {
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      queueOfflineWrite(normalized, updater);
+      return;
+    }
+
+    try {
+      await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        let current: Room | null = snap.exists()
+          ? coerceRoom(snap.data(), normalized)
+          : null;
+        if (!current && normalized === "DEMO") {
+          current = getDemoRoomSeed();
+        }
+        if (!current) return;
+        const next = updater(current);
+        latestRoomCache.set(normalized, next);
         tx.set(ref, next);
-      } else {
-        tx.set(ref, next);
+      });
+    } catch (err) {
+      const codeStr =
+        err && typeof err === "object" && "code" in err
+          ? String((err as { code?: unknown }).code)
+          : "";
+      if (
+        codeStr === "unavailable" ||
+        (typeof navigator !== "undefined" && !navigator.onLine)
+      ) {
+        queueOfflineWrite(normalized, updater);
+        return;
       }
-    });
+      throw err;
+    }
   }
 
   return {
@@ -580,6 +618,9 @@ function createFirestoreAdapter(db: Firestore): RoomRepository {
             return;
           }
           const room = coerceRoom(snap.data(), normalized);
+          if (room) {
+            latestRoomCache.set(normalized, room);
+          }
           onData({
             room,
             exists: Boolean(room),

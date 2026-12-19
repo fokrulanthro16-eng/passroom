@@ -1,5 +1,7 @@
 # PassRoom
 
+Live app: [passroom-six.vercel.app](https://passroom-six.vercel.app) ([Open demo room](https://passroom-six.vercel.app/room/DEMO))
+
 One calm room for real-life plans. No accounts, no dead group chats, no app install required. Share a 4-digit code or QR link, vote in one tap, split who brings what, and let the room clear automatically after 24 hours.
 
 Built for the Plus Mobile Hackathon as a fast, offline-first, mobile-first Progressive Web App.

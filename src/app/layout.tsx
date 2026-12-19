@@ -21,6 +21,19 @@ export const metadata: Metadata = {
   description:
     "No accounts. No dead group chats. Share a 4-digit code or QR. Clears automatically in 24 hours.",
   manifest: "/manifest.json",
+  openGraph: {
+    title: "PassRoom — One calm room for real-life plans",
+    description:
+      "No accounts. No dead group chats. Share a 4-digit code or QR. Clears automatically in 24 hours.",
+    siteName: "PassRoom",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "PassRoom — One calm room for real-life plans",
+    description:
+      "No accounts. No dead group chats. Share a 4-digit code or QR. Clears automatically in 24 hours.",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
